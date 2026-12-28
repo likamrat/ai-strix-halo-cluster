@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Strix Halo benchmark collection, version 1",
+  "type": "object",
+  "required": ["schema_version", "platform", "runs"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "platform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nodes", "machine", "processor", "gpu", "ram_gib_per_node", "os", "kernel", "backend"],
+      "properties": {
+        "nodes": {"type": "integer", "minimum": 1},
+        "machine": {"$ref": "#/$defs/label"},
+        "processor": {"$ref": "#/$defs/label"},
+        "gpu": {"$ref": "#/$defs/label"},
+        "ram_gib_per_node": {"type": "number", "exclusiveMinimum": 0},
+        "os": {"$ref": "#/$defs/label"},
+        "kernel": {"$ref": "#/$defs/label"},
+        "backend": {"$ref": "#/$defs/label"},
+        "app": {"$ref": "#/$defs/label"},
+        "fastflowlm": {"$ref": "#/$defs/label"},
+        "xrt": {"$ref": "#/$defs/label"},
+        "link_gbps": {"$ref": "#/$defs/measure"},
+        "mtu": {"$ref": "#/$defs/count"}
+      }
+    },
+    "runs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/run"}}
+  },
+  "$defs": {
+    "label": {"type": "string", "minLength": 1, "maxLength": 100},
+    "count": {"type": "integer", "minimum": 0},
+    "measure": {"type": "number", "minimum": 0},
+    "pair": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/count"}},
+    "call": {
+      "type": "object", "additionalProperties": false, "minProperties": 1,
+      "properties": {
+        "input": {"$ref": "#/$defs/count"},
+        "truncated": {"type": "boolean"},
+        "output": {"$ref": "#/$defs/count"},
+        "total": {"$ref": "#/$defs/count"},
+        "uncached": {"$ref": "#/$defs/count"},
+        "cache_read": {"$ref": "#/$defs/count"},
+        "cache_write": {"$ref": "#/$defs/count"},
+        "reasoning": {"$ref": "#/$defs/count"},
+        "tool_definitions": {"$ref": "#/$defs/count"},
+        "tools_available": {"$ref": "#/$defs/count"},
+        "prompt_budget": {"$ref": "#/$defs/count"},
+        "request_ms": {"$ref": "#/$defs/measure"},
+        "first_token_ms": {"$ref": "#/$defs/measure"},
+        "first_output_ms": {"$ref": "#/$defs/measure"},
+        "inter_token_ms": {"$ref": "#/$defs/measure"},
+        "prefill_ms": {"$ref": "#/$defs/measure"},
+        "generation_ms": {"$ref": "#/$defs/measure"},
+        "prefill_tps": {"$ref": "#/$defs/measure"},
+        "generation_tps": {"$ref": "#/$defs/measure"}
+      }
+    },
+    "run": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "harness", "model", "layout", "status"],
+      "dependentRequired": {"correct": ["possible"], "possible": ["correct"]},
+      "allOf": [
+        {"if": {"properties": {"status": {"const": "error"}}}, "then": {"required": ["failure"]}},
+        {"if": {"properties": {"layout": {"enum": ["one-gpu", "two-gpu"]}}}, "then": {"properties": {"model": {"$ref": "#/$defs/label"}}}}
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{0,79}$"},
+        "harness": {"enum": ["GitHub Copilot app", "Direct HTTP", "XRT", "FastFlowLM", "iperf3", "ping", "sd-cli"]},
+        "model": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/label"}]},
+        "layout": {"enum": ["one-gpu", "two-gpu", "npu", "usb4"]},
+        "status": {"enum": ["pass", "partial", "fail", "invalid", "error"]},
+        "failure": {"$ref": "#/$defs/label"},
+        "context": {"$ref": "#/$defs/count"},
+        "output_budget": {"$ref": "#/$defs/count"},
+        "quantization": {"$ref": "#/$defs/label"},
+        "cache_type": {"$ref": "#/$defs/label"},
+        "effort": {"enum": ["none", "low", "high", "xhigh"]},
+        "calls": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/call"}},
+        "tool_calls": {"$ref": "#/$defs/count"},
+        "tool_model": {"$ref": "#/$defs/label"},
+        "tool_accelerator": {"enum": ["npu", "gpu", "cpu"]},
+        "tool_ms": {"$ref": "#/$defs/measure"},
+        "transcription_ms": {"$ref": "#/$defs/measure"},
+        "npu_submissions": {"$ref": "#/$defs/count"},
+        "npu_idle_submissions": {"$ref": "#/$defs/count"},
+        "wall_ms": {"$ref": "#/$defs/measure"},
+        "generation_ms": {"$ref": "#/$defs/measure"},
+        "correct": {"$ref": "#/$defs/count"},
+        "possible": {"type": "integer", "minimum": 1},
+        "fixture_tokens": {"$ref": "#/$defs/count"},
+        "processed": {"$ref": "#/$defs/count"},
+        "progress": {
+          "type": "array", "minItems": 2,
+          "items": {
+            "type": "object", "required": ["tokens", "seconds", "average_tps"], "additionalProperties": false,
+            "properties": {
+              "tokens": {"$ref": "#/$defs/count"},
+              "seconds": {"$ref": "#/$defs/measure"},
+              "average_tps": {"$ref": "#/$defs/measure"}
+            }
+          }
+        },
+        "link_bytes": {"$ref": "#/$defs/count"},
+        "link_rx_bytes": {"$ref": "#/$defs/count"},
+        "gpu_vram_bytes": {"$ref": "#/$defs/pair"},
+        "gpu_gtt_bytes": {"$ref": "#/$defs/pair"},
+        "receiver_gbps": {"$ref": "#/$defs/measure"},
+        "retransmits": {"$ref": "#/$defs/count"},
+        "packets": {"$ref": "#/$defs/count"},
+        "lost": {"$ref": "#/$defs/count"},
+        "mean_rtt_ms": {"$ref": "#/$defs/measure"},
+        "steps": {"$ref": "#/$defs/count"},
+        "tops": {"$ref": "#/$defs/measure"},
+        "latency_us": {"$ref": "#/$defs/measure"},
+        "ops_s": {"$ref": "#/$defs/measure"},
+        "audio_ms": {"$ref": "#/$defs/measure"},
+        "words": {"$ref": "#/$defs/count"},
+        "word_errors": {"$ref": "#/$defs/count"}
+      }
+    }
+  }
+}

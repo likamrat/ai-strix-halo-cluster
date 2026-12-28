@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 748" role="img" aria-labelledby="copilot-edit-model-title copilot-edit-model-desc">
+<title id="copilot-edit-model-title">Set token limits and reasoning levels for Qwen4</title>
+<desc id="copilot-edit-model-desc">Example settings for a 131,072-token server: 114688 maximum prompt tokens, 16384 maximum output tokens, with only Low, High and Extra High selected.</desc>
+<rect width="960" height="748" fill="#111215"/>
+<rect x="12" y="12" width="936" height="724" rx="14" fill="#16171b" stroke="#454954" stroke-width="1.5"/>
+<g font-family="Asta Sans, Segoe UI, system-ui, sans-serif">
+<text x="40" y="58" font-size="26" font-weight="700" fill="#f2f3f5" text-anchor="start">Model providers</text>
+<text x="920" y="56" font-size="17" font-weight="600" fill="#bec3ce" text-anchor="end">Illustration with example values</text>
+<path d="M13 82H947" stroke="#3a3e47"/>
+<rect x="40" y="106" width="880" height="602" rx="12" fill="#1f2127" stroke="#454954" stroke-width="1.5"/>
+<text x="68" y="150" font-size="23" font-weight="700" fill="#f2f3f5" text-anchor="start">Edit model</text>
+<text x="68" y="192" font-size="19" font-weight="650" fill="#f2f3f5" text-anchor="start">Display name</text>
+<rect x="68" y="206" width="824" height="50" rx="8" fill="#111215" stroke="#5b616d" stroke-width="1.5"/>
+<text x="86" y="238" font-size="19" font-weight="500" fill="#f2f3f5" text-anchor="start">Qwen4 35B</text>
+<text x="68" y="290" font-size="19" font-weight="650" fill="#f2f3f5" text-anchor="start">Wire model (optional)</text>
+<rect x="68" y="304" width="824" height="50" rx="8" fill="#111215" stroke="#5b616d" stroke-width="1.5"/>
+<text x="86" y="336" font-size="19" font-weight="500" fill="#f2f3f5" text-anchor="start">qwen4-35b-a3b</text>
+<text x="68" y="380" font-size="17" font-weight="500" fill="#bec3ce" text-anchor="start">Override the model ID sent to the provider.</text>
+<text x="68" y="422" font-size="19" font-weight="650" fill="#f2f3f5" text-anchor="start">Max prompt tokens</text>
+<rect x="68" y="436" width="400" height="50" rx="8" fill="#111215" stroke="#5b616d" stroke-width="1.5"/>
+<text x="86" y="468" font-size="19" font-weight="500" fill="#f2f3f5" text-anchor="start">114688</text>
+<text x="492" y="422" font-size="19" font-weight="650" fill="#f2f3f5" text-anchor="start">Max output tokens</text>
+<rect x="492" y="436" width="400" height="50" rx="8" fill="#111215" stroke="#5b616d" stroke-width="1.5"/>
+<text x="510" y="468" font-size="19" font-weight="500" fill="#f2f3f5" text-anchor="start">16384</text>
+<text x="68" y="536" font-size="19" font-weight="650" fill="#f2f3f5" text-anchor="start">Reasoning effort (optional)</text>
+<text x="68" y="566" font-size="17" font-weight="500" fill="#bec3ce" text-anchor="start">Select the effort levels this model accepts.</text>
+<rect x="68" y="592" width="24" height="24" rx="5" fill="#111215" stroke="#5b616d" stroke-width="1.5"/>
+<text x="102" y="611" font-size="18" font-weight="500" fill="#bec3ce" text-anchor="start">None</text>
+<rect x="170" y="592" width="24" height="24" rx="5" fill="#111215" stroke="#5b616d" stroke-width="1.5"/>
+<text x="204" y="611" font-size="18" font-weight="500" fill="#bec3ce" text-anchor="start">Minimal</text>
+<rect x="292" y="592" width="24" height="24" rx="5" fill="#1f6feb" stroke="#58a6ff" stroke-width="1.5"/>
+<path d="M298 604L303 609L311 599" stroke="#fff" stroke-width="2.6" fill="none"/>
+<text x="326" y="611" font-size="18" font-weight="650" fill="#f2f3f5" text-anchor="start">Low</text>
+<rect x="388" y="592" width="24" height="24" rx="5" fill="#111215" stroke="#5b616d" stroke-width="1.5"/>
+<text x="422" y="611" font-size="18" font-weight="500" fill="#bec3ce" text-anchor="start">Medium</text>
+<rect x="514" y="592" width="24" height="24" rx="5" fill="#1f6feb" stroke="#58a6ff" stroke-width="1.5"/>
+<path d="M520 604L525 609L533 599" stroke="#fff" stroke-width="2.6" fill="none"/>
+<text x="548" y="611" font-size="18" font-weight="650" fill="#f2f3f5" text-anchor="start">High</text>
+<rect x="614" y="592" width="24" height="24" rx="5" fill="#1f6feb" stroke="#58a6ff" stroke-width="1.5"/>
+<path d="M620 604L625 609L633 599" stroke="#fff" stroke-width="2.6" fill="none"/>
+<text x="648" y="611" font-size="18" font-weight="650" fill="#f2f3f5" text-anchor="start">Extra High</text>
+<rect x="760" y="592" width="24" height="24" rx="5" fill="#111215" stroke="#5b616d" stroke-width="1.5"/>
+<text x="794" y="611" font-size="18" font-weight="500" fill="#bec3ce" text-anchor="start">Max</text>
+<rect x="664" y="646" width="110" height="48" rx="9" fill="#2b2e36" stroke="#5b616d"/>
+<text x="719.0" y="677" font-size="19" font-weight="650" fill="#ffffff" text-anchor="middle">Cancel</text>
+<rect x="790" y="646" width="102" height="48" rx="9" fill="#238636" stroke="#3fb950"/>
+<text x="841.0" y="677" font-size="19" font-weight="650" fill="#ffffff" text-anchor="middle">Save</text>
+</g>
+</svg>

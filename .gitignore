@@ -1,0 +1,41 @@
+# Local machine settings, SSH material and credentials
+/.local/
+/private/
+.env
+.env.*
+*.local.yaml
+*.local.yml
+*.local.toml
+*.key
+*.pem
+*.p12
+*.pfx
+.ssh/
+id_ed25519
+id_rsa
+known_hosts
+ssh.config
+credentials/
+secrets/
+
+# Weights, partial downloads and raw benchmark captures
+/models/
+/weights/
+*.gguf
+*.safetensors
+*.onnx
+*.part
+*.log
+*.pcap
+*.pcapng
+/results/raw/
+/results/private/
+/results/preview/
+
+# Python and editor artifacts
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+*.swp

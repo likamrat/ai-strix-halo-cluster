@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 568" role="img" aria-labelledby="architecture-title architecture-desc">
+<title id="architecture-title">One chat model split across two workstations</title>
+<desc id="architecture-desc">The GitHub Copilot app connects over Ethernet to llama-server on Node 1, which connects over USB4 to ggml-rpc-server on Node 2. The 40 layers of Qwen4 35B span both nodes. Layers 0 to 20 run on the GPU in Node 1 and layers 21 to 39 run on the GPU in Node 2. The NPU in Node 2 runs Whisper separately.</desc>
+<!-- GitHub Mark: Primer Octicons, mark-github-24. The GitHub logo is a trademark of GitHub, Inc. and identifies the GitHub Copilot app.
+MIT License
+
+Copyright (c) 2026 GitHub Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Lucide icons, ISC License. Copyright (c) Lucide Contributors.
+
+Asta Sans, subset and embedded below:
+Copyright 2024 The Asta Sans Project Authors (https://github.com/42dot/Asta-Sans).
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+===========================================================
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+===========================================================
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting == in part or in whole == any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
+<style>
+@font-face{font-family:"Asta Sans";src:url("data:font/woff2;base64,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") format("woff2");font-weight:300 800;font-style:normal}
+text{font-family:"Asta Sans","Segoe UI",Arial,sans-serif}
+.name{font-size:19px;font-weight:600}
+.body{font-size:16px;font-weight:400}
+.band{font-size:19px;font-weight:650}
+.caps{font-size:13px;font-weight:600;letter-spacing:1.8px}
+</style>
+<defs>
+<linearGradient id="architecture-node1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fb950"/><stop offset="1" stop-color="#e6edf3"/></linearGradient><linearGradient id="architecture-node2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#60a5fa"/></linearGradient><linearGradient id="architecture-band" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7aa8f8"/><stop offset="1" stop-color="#56c8f5"/></linearGradient>
+<linearGradient id="architecture-model"><stop offset="0" stop-color="#3fb950"/><stop offset=".5" stop-color="#e6edf3"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+<radialGradient id="architecture-bg" cx=".55" cy=".35" r=".9"><stop offset="0" stop-color="#25272d"/><stop offset="1" stop-color="#111215"/></radialGradient>
+<linearGradient id="architecture-row" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24262c"/><stop offset="1" stop-color="#1c1e23"/></linearGradient>
+<filter id="architecture-blur" x="-25%" y="-80%" width="150%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+<filter id="architecture-drop" x="-15%" y="-20%" width="135%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#000000" flood-opacity="0.35"/></filter>
+<marker id="architecture-head" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M2 1.5 10 6 2 10.5 4.2 6Z" fill="#d9dce3" stroke="#d9dce3" stroke-width="1.2" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="1040" height="568" rx="18" fill="url(#architecture-bg)"/>
+<rect x="28" y="24" width="984" height="60" rx="14" fill="none" stroke="url(#architecture-band)" stroke-width="4" opacity="0.17" filter="url(#architecture-blur)"/><rect x="28" y="24" width="984" height="60" rx="14" fill="#16171b" filter="url(#architecture-drop)"/><rect x="28" y="24" width="984" height="60" rx="14" fill="none" stroke="url(#architecture-band)" stroke-width="1.5"/>
+<path transform="translate(417.21 42)" id="github-mark" fill="#f2f3f5" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/>
+<text x="455.21" y="60.5" class="band" fill="#f2f3f5">GitHub Copilot app</text>
+<rect x="28" y="140" width="404" height="404" rx="14" fill="none" stroke="url(#architecture-node1)" stroke-width="4" opacity="0.17" filter="url(#architecture-blur)"/><rect x="28" y="140" width="404" height="404" rx="14" fill="#16171b" filter="url(#architecture-drop)"/><rect x="28" y="140" width="404" height="404" rx="14" fill="none" stroke="url(#architecture-node1)" stroke-width="1.5"/>
+<g transform="translate(134.05 161.50) scale(0.8333)" fill="none" stroke="#3fb950" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01M6 18h.01"/></g>
+<text x="164.05" y="176" class="caps" fill="#f2f3f5">NODE 1 CONTROLLER</text>
+<text x="230.00" y="201" class="body" fill="#a2a7b2" text-anchor="middle">HP Z2 Mini G1a</text>
+<rect x="52" y="224" width="356" height="68" rx="10" fill="url(#architecture-row)" stroke="#ffffff38" stroke-width="1.25"/>
+<g transform="translate(74.00 246.00) scale(1)" fill="none" stroke="#f2f3f5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2"/></g>
+<text x="116.00" y="264.5" class="name" fill="#f2f3f5">llama-server</text>
+<rect x="52" y="452" width="196" height="68" rx="10" fill="url(#architecture-row)" stroke="#ffffff38" stroke-width="1.25"/>
+<g transform="translate(70.00 474.00) scale(1)" fill="none" stroke="#f2f3f5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></g>
+<text x="108.00" y="481.5" class="name" fill="#f2f3f5">GPU</text>
+<text x="108.00" y="504" class="body" fill="#a2a7b2">Radeon 8060S</text>
+<rect x="260" y="452" width="148" height="68" rx="10" fill="url(#architecture-row)" stroke="#ffffff38" stroke-width="1.25"/>
+<g transform="translate(278.00 474.00) scale(1)" fill="none" stroke="#f2f3f5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/></g>
+<text x="316.00" y="481.5" class="name" fill="#f2f3f5">NPU</text>
+<text x="316.00" y="504" class="body" fill="#a2a7b2">XDNA 2</text>
+<rect x="608" y="140" width="404" height="404" rx="14" fill="none" stroke="url(#architecture-node2)" stroke-width="4" opacity="0.17" filter="url(#architecture-blur)"/><rect x="608" y="140" width="404" height="404" rx="14" fill="#16171b" filter="url(#architecture-drop)"/><rect x="608" y="140" width="404" height="404" rx="14" fill="none" stroke="url(#architecture-node2)" stroke-width="1.5"/>
+<g transform="translate(731.30 161.50) scale(0.8333)" fill="none" stroke="#3fb950" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01M6 18h.01"/></g>
+<text x="761.30" y="176" class="caps" fill="#f2f3f5">NODE 2 WORKER</text>
+<text x="810.00" y="201" class="body" fill="#a2a7b2" text-anchor="middle">HP Z2 Mini G1a</text>
+<rect x="632" y="224" width="356" height="68" rx="10" fill="url(#architecture-row)" stroke="#ffffff38" stroke-width="1.25"/>
+<g transform="translate(654.00 246.00) scale(1)" fill="none" stroke="#f2f3f5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2"/></g>
+<text x="696.00" y="264.5" class="name" fill="#f2f3f5">ggml-rpc-server</text>
+<rect x="632" y="452" width="196" height="68" rx="10" fill="url(#architecture-row)" stroke="#ffffff38" stroke-width="1.25"/>
+<g transform="translate(650.00 474.00) scale(1)" fill="none" stroke="#f2f3f5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></g>
+<text x="688.00" y="481.5" class="name" fill="#f2f3f5">GPU</text>
+<text x="688.00" y="504" class="body" fill="#a2a7b2">Radeon 8060S</text>
+<rect x="840" y="452" width="148" height="68" rx="10" fill="url(#architecture-row)" stroke="#ffffff38" stroke-width="1.25"/>
+<g transform="translate(858.00 474.00) scale(1)" fill="none" stroke="#f2f3f5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></g>
+<text x="896.00" y="481.5" class="name" fill="#f2f3f5">NPU</text>
+<text x="896.00" y="504" class="body" fill="#a2a7b2">Whisper</text>
+<rect x="52" y="320" width="936" height="104" rx="10" fill="url(#architecture-row)" stroke="url(#architecture-model)" stroke-width="1.5"/>
+<g fill="#3fb950" fill-opacity=".2" stroke="#3fb950" stroke-width="1.25"><rect x="76.0" y="340" width="10.6" height="38" rx="3"/><rect x="91.8" y="340" width="10.6" height="38" rx="3"/><rect x="107.6" y="340" width="10.6" height="38" rx="3"/><rect x="123.4" y="340" width="10.6" height="38" rx="3"/><rect x="139.2" y="340" width="10.6" height="38" rx="3"/><rect x="155.0" y="340" width="10.6" height="38" rx="3"/><rect x="170.8" y="340" width="10.6" height="38" rx="3"/><rect x="186.6" y="340" width="10.6" height="38" rx="3"/><rect x="202.4" y="340" width="10.6" height="38" rx="3"/><rect x="218.2" y="340" width="10.6" height="38" rx="3"/><rect x="234.0" y="340" width="10.6" height="38" rx="3"/><rect x="249.8" y="340" width="10.6" height="38" rx="3"/><rect x="265.6" y="340" width="10.6" height="38" rx="3"/><rect x="281.4" y="340" width="10.6" height="38" rx="3"/><rect x="297.2" y="340" width="10.6" height="38" rx="3"/><rect x="313.0" y="340" width="10.6" height="38" rx="3"/><rect x="328.8" y="340" width="10.6" height="38" rx="3"/><rect x="344.6" y="340" width="10.6" height="38" rx="3"/><rect x="360.4" y="340" width="10.6" height="38" rx="3"/><rect x="376.2" y="340" width="10.6" height="38" rx="3"/><rect x="392.0" y="340" width="10.6" height="38" rx="3"/></g>
+<text x="239.30" y="404" class="body" fill="#a2a7b2" text-anchor="middle">Layers 0 to 20</text>
+<g fill="#a78bfa" fill-opacity=".2" stroke="#a78bfa" stroke-width="1.25"><rect x="669.0" y="340" width="10.6" height="38" rx="3"/><rect x="684.8" y="340" width="10.6" height="38" rx="3"/><rect x="700.6" y="340" width="10.6" height="38" rx="3"/><rect x="716.4" y="340" width="10.6" height="38" rx="3"/><rect x="732.2" y="340" width="10.6" height="38" rx="3"/><rect x="748.0" y="340" width="10.6" height="38" rx="3"/><rect x="763.8" y="340" width="10.6" height="38" rx="3"/><rect x="779.6" y="340" width="10.6" height="38" rx="3"/><rect x="795.4" y="340" width="10.6" height="38" rx="3"/><rect x="811.2" y="340" width="10.6" height="38" rx="3"/><rect x="827.0" y="340" width="10.6" height="38" rx="3"/><rect x="842.8" y="340" width="10.6" height="38" rx="3"/><rect x="858.6" y="340" width="10.6" height="38" rx="3"/><rect x="874.4" y="340" width="10.6" height="38" rx="3"/><rect x="890.2" y="340" width="10.6" height="38" rx="3"/><rect x="906.0" y="340" width="10.6" height="38" rx="3"/><rect x="921.8" y="340" width="10.6" height="38" rx="3"/><rect x="937.6" y="340" width="10.6" height="38" rx="3"/><rect x="953.4" y="340" width="10.6" height="38" rx="3"/></g>
+<text x="816.50" y="404" class="body" fill="#a2a7b2" text-anchor="middle">Layers 21 to 39</text>
+<g transform="translate(467.59 347.00) scale(1)" fill="none" stroke="#f2f3f5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></g>
+<text x="501.59" y="365.5" class="name" fill="#f2f3f5">Qwen4 35B</text>
+<path d="M230 90V134" fill="none" stroke="#d9dce3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#architecture-head)" marker-start="url(#architecture-head)"/>
+<text x="246.00" y="117" class="caps" fill="#a2a7b2">ETHERNET</text>
+<path d="M414 258.0H626" fill="none" stroke="#d9dce3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#architecture-head)" marker-start="url(#architecture-head)"/>
+<text x="500.60" y="245.0" class="caps" fill="#a2a7b2">USB4</text>
+<path d="M230 296V314" fill="none" stroke="#d9dce3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#architecture-head)"/>
+<path d="M150.0 428V446" fill="none" stroke="#d9dce3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#architecture-head)"/>
+<path d="M810 296V314" fill="none" stroke="#d9dce3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#architecture-head)"/>
+<path d="M730.0 428V446" fill="none" stroke="#d9dce3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#architecture-head)"/>
+</svg>

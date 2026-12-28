@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 812" role="img" aria-labelledby="provider-title provider-desc">
+  <title id="provider-title">Edit a local GitHub Copilot provider</title>
+  <desc id="provider-desc">The lowercase provider strix-halo-qwen4 uses the local tunnel and the completions wire API. Leave the key blank to keep the saved key.</desc>
+  <rect width="960" height="812" fill="#111215"/>
+  <g font-family="Segoe UI,system-ui,sans-serif" font-size="20" fill="#f2f3f5">
+    <text x="32" y="42" font-size="25" font-weight="600">Model providers</text>
+    <text x="928" y="42" text-anchor="end" font-size="17" fill="#bec3ce">Illustration with example values</text>
+    <rect x="16" y="68" width="928" height="728" rx="12" fill="#16171b" stroke="#454954"/>
+    <g font-weight="600">
+      <text x="44" y="113" font-size="23">Edit strix-halo-qwen4</text>
+      <text x="44" y="166">Display name</text>
+      <text x="44" y="272">Base URL</text>
+      <text x="44" y="408">Wire API</text>
+      <text x="44" y="514">API key <tspan font-weight="400" fill="#bec3ce">(optional)</tspan></text>
+      <text x="44" y="648">Custom headers (JSON) <tspan font-weight="400" fill="#bec3ce">(optional)</tspan></text>
+    </g>
+    <g stroke="#5b616d" fill="#111215">
+      <rect x="44" y="180" width="872" height="50" rx="9"/>
+      <rect x="44" y="286" width="872" height="50" rx="9"/>
+      <rect x="44" y="422" width="872" height="50" rx="9"/>
+      <rect x="44" y="528" width="872" height="50" rx="9"/>
+      <rect x="44" y="662" width="872" height="50" rx="9"/>
+    </g>
+    <text x="62" y="212">strix-halo-qwen4</text>
+    <text x="62" y="318">http://127.0.0.1:18089/v1</text>
+    <text x="44" y="363" fill="#bec3ce" font-size="17">Include the OpenAI-compatible root.</text>
+    <text x="62" y="454">completions</text>
+    <path d="M874 443l8 8 8-8" stroke="#bec3ce" stroke-width="2" fill="none"/>
+    <text x="62" y="560" fill="#a2a7b2">Replace key</text>
+    <text x="44" y="605" fill="#bec3ce" font-size="17">Leave blank to keep the existing key.</text>
+    <text x="62" y="694" fill="#a2a7b2">{}</text>
+    <rect x="612" y="735" width="112" height="44" rx="9" fill="#252830" stroke="#454954"/>
+    <rect x="736" y="735" width="180" height="44" rx="9" fill="#238636"/>
+    <text x="668" y="764" text-anchor="middle">Cancel</text>
+    <text x="826" y="764" text-anchor="middle" font-weight="600" fill="#fff">Save changes</text>
+  </g>
+</svg>

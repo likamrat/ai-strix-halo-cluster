@@ -1,0 +1,32 @@
+# Controller only. Replace the interface, both addresses and the model settings.
+[Unit]
+Description=llama.cpp server split over the USB4 link
+BindsTo=sys-subsystem-net-devices-usb4lab0.device
+After=sys-subsystem-net-devices-usb4lab0.device
+StartLimitIntervalSec=0
+
+[Service]
+DynamicUser=yes
+SupplementaryGroups=render
+LoadCredential=api-key:/etc/strix-halo/service.key
+Environment=LD_LIBRARY_PATH=/opt/llama.cpp HOME=/tmp
+ExecStartPre=/bin/sh -ec 'ip route get 192.0.2.2 | grep -F "dev usb4lab0 src 192.0.2.1"'
+ExecStart=/opt/llama.cpp/llama-server --host 127.0.0.1 --port 8080 \
+  --api-key-file %d/api-key \
+  --model /srv/strix-halo/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf \
+  --alias qwen4-35b-a3b --rpc 192.0.2.2:50123 --device Vulkan0,RPC0 \
+  --split-mode layer --tensor-split 1,1 --fit off -ngl 99 \
+  --ctx-size 131072 --parallel 1 --flash-attn on --jinja \
+  --reasoning off --no-context-shift --timeout 86400 --no-ui
+Restart=always
+RestartSec=5
+RestrictNetworkInterfaces=lo usb4lab0
+IPAddressDeny=any
+IPAddressAllow=localhost 192.0.2.2
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,27 @@
+name: Setup problem
+description: Report a cluster setup or recovery step that did not work.
+body:
+  - type: markdown
+    attributes:
+      value: Use role names. Omit secrets, identifiers, private prompts and raw logs. Follow SECURITY.md for security reports.
+  - type: input
+    id: step
+    attributes:
+      label: Which step failed?
+      placeholder: "Example: The USB4 interface disappeared after reboot."
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Hardware and software
+      description: Include machine model, memory, operating system, kernel, runtime and affected node roles.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Steps, expected result and observed result
+      description: Summarize the failure and any recovery steps. Use example values only.
+    validations:
+      required: true

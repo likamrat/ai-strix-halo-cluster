@@ -1,0 +1,25 @@
+# Worker only. Replace the interface and both addresses.
+[Unit]
+Description=llama.cpp worker on the USB4 link
+BindsTo=sys-subsystem-net-devices-usb4lab0.device
+After=sys-subsystem-net-devices-usb4lab0.device
+StartLimitIntervalSec=0
+
+[Service]
+DynamicUser=yes
+SupplementaryGroups=render
+Environment=LD_LIBRARY_PATH=/opt/llama.cpp HOME=/tmp
+ExecStartPre=/bin/sh -ec 'ip route get 192.0.2.1 | grep -F "dev usb4lab0 src 192.0.2.2"'
+ExecStart=/opt/llama.cpp/ggml-rpc-server --host 192.0.2.2 --port 50123 --device Vulkan0
+Restart=always
+RestartSec=5
+RestrictNetworkInterfaces=usb4lab0
+IPAddressDeny=any
+IPAddressAllow=192.0.2.1
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

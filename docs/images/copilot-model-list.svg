@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 308" role="img" aria-labelledby="list-title list-desc">
+  <title id="list-title">GitHub Copilot model list for the local provider</title>
+  <desc id="list-desc">The provider strix-halo-qwen4 lists Qwen4 35B with the server ID qwen4-35b-a3b below it.</desc>
+  <rect width="960" height="308" fill="#111215"/>
+  <g font-family="Segoe UI,system-ui,sans-serif" font-size="20" fill="#f2f3f5">
+    <text x="32" y="42" font-size="25" font-weight="600">Model providers</text>
+    <text x="928" y="42" text-anchor="end" font-size="17" fill="#bec3ce">Illustration with example values</text>
+    <rect x="16" y="68" width="928" height="224" rx="12" fill="#16171b" stroke="#454954"/>
+    <path d="M16 132H944" stroke="#454954"/>
+    <g fill="none" stroke="#bec3ce" stroke-width="2" stroke-linecap="round">
+      <rect x="45" y="90" width="20" height="20" rx="3"/><rect x="51" y="96" width="8" height="8" rx="1"/>
+      <path d="M51 86v4m8-4v4m-8 20v4m8-4v4M41 96h4m-4 8h4m20-8h4m-4 8h4"/>
+      <circle cx="900" cy="100" r="11" stroke="#54cc71"/><path d="M895 100l4 4 7-8" stroke="#54cc71"/>
+      <path d="M847 175h-8v-21h16v9m-12 9h-4m18 2 5 5M891 166h18m-9-9v18"/><circle cx="854" cy="171" r="5"/>
+    </g>
+    <text x="82" y="107" font-weight="600">strix-halo-qwen4</text>
+    <text x="44" y="173" font-weight="600" fill="#bec3ce">Models (1)</text>
+    <rect x="36" y="193" width="888" height="80" rx="10" fill="#252830"/>
+    <text x="56" y="225" font-weight="600">Qwen4 35B</text>
+    <text x="56" y="254" fill="#bec3ce">qwen4-35b-a3b</text>
+  </g>
+</svg>
