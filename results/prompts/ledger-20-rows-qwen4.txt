@@ -1,0 +1,21 @@
+Without using any tools, read these 20 rows. Return only the six-digit tracking codes for Cedar, Orchid and Falcon, in that order, separated by commas.
+01 Cedar 657446
+02 Pine 450902
+03 Mint 156885
+04 Oak 339088
+05 Coral 245381
+06 Jet 311411
+07 Cloud 222173
+08 Slate 951200
+09 Indigo 664312
+10 Orchid 414470
+11 Ember 882331
+12 Finch 798271
+13 Crane 221349
+14 Maple 776241
+15 Iris 111984
+16 Sand 511823
+17 River 477814
+18 Larch 257128
+19 Falcon 995511
+20 Ash 121297

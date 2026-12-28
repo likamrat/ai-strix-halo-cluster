@@ -1,0 +1,17 @@
+# Controller only. Replace the example interface and documentation address.
+# Use a separate overlay on a system already managed by networkd.
+network:
+  version: 2
+  ethernets:
+    inference-link:
+      renderer: networkd
+      match:
+        name: usb4lab0
+        driver: thunderbolt-net
+      optional: true
+      dhcp4: false
+      dhcp6: false
+      accept-ra: false
+      link-local: []
+      mtu: 1500
+      addresses: [192.0.2.1/30]
